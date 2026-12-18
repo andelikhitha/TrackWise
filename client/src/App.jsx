@@ -19,8 +19,9 @@ import {
 
 import { useEffect, useState } from "react";
 import "./App.css";
+const BASE_URL = import.meta.env.VITE_API_URL || "http://localhost:5000/api";
 
-const API = "http://localhost:5000/api/subscriptions";
+const API = `${BASE_URL}/subscriptions`;
 
 const emptyForm = {
   name: "",
@@ -103,7 +104,7 @@ function App() {
     async function loadAccount() {
       try {
         const response = await fetch(
-          "http://localhost:5000/api/auth/me",
+         `${BASE_URL}/auth/me`,
           {
             headers: {
               Authorization: `Bearer ${token}`,
@@ -165,7 +166,7 @@ function App() {
         authMode === "login" ? "login" : "register";
 
       const response = await fetch(
-        `http://localhost:5000/api/auth/${endpoint}`,
+      `${BASE_URL}/auth/${endpoint}`  ,
         {
           method: "POST",
           headers: {
