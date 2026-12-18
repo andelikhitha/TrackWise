@@ -285,6 +285,6 @@ app.delete("/api/subscriptions/:id", authenticateToken, (req, res) => {
   res.json({ message: "Subscription deleted successfully." });
 });
 
-app.listen(PORT, () => {
-  console.log(`TrackWise server running at http://localhost:${PORT}`);
+app.listen(PORT, "0.0.0.0", () => {
+  console.log(`TrackWise server running on port ${PORT}`);
 });
